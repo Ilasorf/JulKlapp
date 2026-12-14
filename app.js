@@ -77,47 +77,52 @@ const USERS = {
   patrik: {
     type: "scratch",
     name: "Patrik",
+    scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Patrik! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
     hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "GOD JUL & GOTT NYTT ÅR!",
-    prizeText: "Du har vunnit en riktig julöverraskning från Tomten över Västervik! 🎅✨"
+    prizeTitle: "Du har vunnit samma sak som alla andra:",
+    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
   },
   annica: {
     type: "scratch",
     name: "Annica",
+    scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Annica! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
     hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "GOD JUL & GOTT NYTT ÅR!",
-    prizeText: "Du har vunnit en riktig julöverraskning från Tomten över Västervik! 🎅✨"
+    prizeTitle: "Du har vunnit samma sak som alla andra:",
+    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
   },
   pia: {
     type: "scratch",
     name: "Pia",
+    scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Pia! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
     hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "GOD JUL & GOTT NYTT ÅR!",
-    prizeText: "Du har vunnit en riktig julöverraskning från Tomten över Västervik! 🎅✨"
+    prizeTitle: "Du har vunnit samma sak som alla andra:",
+    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
   },
   astghik: {
     type: "scratch",
     name: "Astghik",
+    scratchLabel: "ՔԵՐԻՐ ԱՅՍՏԵՂ / SKRAPA HÄR",
     title: "Շնորհավոր Ամանոր և Սուրբ Ծնունդ, Astghik! / God Jul! 🎄",
     subtitle: "Քերիր ոսկե քարտը քո նվերը տեսնելու համար։<br>Skrapa guldkortet för att se din julklapp!",
     hint: "👆 Մատով քերիր քարտը / Dra med fingret över kortet",
     prizeTitle: "ՇՆՈՐՀԱՎՈՐ ՍՈՒՐԲ ԾՆՈՒՆԴ / GOD JUL!",
-    prizeText: "Դու շահել ես ամանորյա անակնկալ Վեստերվիկի Ձմեռ պապից։<br>Du har vunnit en julöverraskning från Tomten över Västervik! 🎅✨"
+    prizeText: "Դու շահել ես նույն բանը, ինչ մյուսները՝ ՈՉԻՆՉ։ Բայց միևնույն է՝ ՇՆՈՐՀԱՎՈՐ ՍՈՒՐԲ ԾՆՈՒՆԴ։<br>Du har vunnit samma sak som alla andra: INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
   },
   habiba: {
     type: "scratch",
     name: "Habiba",
+    scratchLabel: "اینجا را بتراشید / SKRAPA HÄR",
     title: "سال نو و کرسمس مبارک، Habiba! / God Jul! 🎄",
     subtitle: "کارت طلایی را بتراشید تا تحفه خود را ببینید!<br>Skrapa guldkortet för att se din julklapp!",
     hint: "👆 با انگشت روی کارت بکشید / Dra med fingret över kortet",
-    prizeTitle: "سال نو مبارک / GOD JUL!",
-    prizeText: "شما یک سوپرایز کریسمس از بابانوئل بر فراز وسترویک برنده شدید!<br>Du har vunnit en julöverraskning från Tomten över Västervik! 🎅✨"
+    prizeTitle: "سال نو و کرسمس مبارک / GOD JUL!",
+    prizeText: "شما همان چیزی را برنده شدید که بقیه بردند: هیچ چیز! اما به هر حال کرسمس مبارک!<br>Du har vunnit samma sak som alla andra: INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
   }
 };
 
@@ -129,7 +134,7 @@ function initApp() {
 
   if (user.type === "calendar") {
     app.innerHTML = `
-      <div class="badge">Julklapp 2027 • ${user.name}</div>
+      <div class="badge">Julklapp 2026 • ${user.name}</div>
       <h1>${user.title}</h1>
       <p class="subtitle">${user.subtitle}</p>
       <a class="btn-download" href="${user.file}" download="${user.file}">${user.btn}</a>
@@ -137,7 +142,7 @@ function initApp() {
     `;
   } else {
     app.innerHTML = `
-      <div class="badge">Julklapp 2027 • ${user.name}</div>
+      <div class="badge">Julklapp 2026 • ${user.name}</div>
       <h1>${user.title}</h1>
       <p class="subtitle">${user.subtitle}</p>
       <div class="scratch-wrapper" id="scratchBox">
@@ -152,11 +157,11 @@ function initApp() {
       </div>
       <p class="hint">${user.hint}</p>
     `;
-    setupScratchCanvas();
+    setupScratchCanvas(user.scratchLabel);
   }
 }
 
-function setupScratchCanvas() {
+function setupScratchCanvas(label) {
   const box = document.getElementById("scratchBox");
   const canvas = document.getElementById("scratchCanvas");
   const ctx = canvas.getContext("2d");
@@ -174,11 +179,9 @@ function setupScratchCanvas() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#5c3a00";
-    ctx.font = "bold 22px sans-serif";
+    ctx.font = "bold 18px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("✨ SKRAPA HÄR! ✨", canvas.width / 2, canvas.height / 2 - 10);
-    ctx.font = "600 15px sans-serif";
-    ctx.fillText("JULKLAPP 2027", canvas.width / 2, canvas.height / 2 + 20);
+    ctx.fillText(label || "SKRAPA HÄR", canvas.width / 2, canvas.height / 2);
   }
 
   resize();
