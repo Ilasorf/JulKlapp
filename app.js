@@ -64,14 +64,15 @@ const USERS = {
     info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>.<br><br>🔕 <strong>Stäng av larmet:</strong><br>• <em>iPhone:</em> Kalender > Kalendrar > (i) > stäng av 'Aktivitetspåminnelser'.<br>• <em>Android:</em> Google Kalender > Inställningar > välj kalendern > ta bort aviseringar."
   },
 
-  // === GRUPPO SCRATCH CARD (SOLO SVEDESE + TESTO INTEGRATO NELL'IMMAGINE) ===
+  // === GRUPPO SCRATCH CARD (SOLO SVEDESE) ===
   patrik: {
     type: "scratch",
     name: "Patrik",
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Patrik! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
   stefan: {
     type: "scratch",
@@ -79,7 +80,8 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Stefan! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
   annica: {
     type: "scratch",
@@ -87,7 +89,8 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Annica! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
   pia: {
     type: "scratch",
@@ -95,7 +98,8 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Pia! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
   astghik: {
     type: "scratch",
@@ -103,7 +107,8 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Astghik! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
   habiba: {
     type: "scratch",
@@ -111,10 +116,11 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Habiba! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet"
+    hint: "👆 Dra med fingret över kortet",
+    tapHint: "🔍 Tryck på bilden för att förstora"
   },
 
-  // === ANTEPRIMA PRIVATA PER ANNA (NON COMPARE A NESSUNO SENZA LINK DIRETTO) ===
+  // === ANTEPRIMA PRIVATA PER ANNA ===
   anna: {
     type: "scratch",
     name: "Anna",
@@ -122,6 +128,7 @@ const USERS = {
     title: "Buon Natale, Anna! 🎄",
     subtitle: "Gratta la patina dorata per scoprire il tuo regalo!",
     hint: "👆 Passa il dito sopra la carta",
+    tapHint: "🔍 Tocca la foto per ingrandirla",
     overlayText: "Hai vinto esattamente quello che hanno vinto tutti gli altri:<br><strong>NIENTE!</strong><br>Ma BUON NATALE lo stesso!<br>/ Simone"
   }
 };
@@ -149,22 +156,24 @@ function initApp() {
       <h1>${user.title}</h1>
       <p class="subtitle">${user.subtitle}</p>
       <div class="scratch-wrapper" id="scratchBox">
-        <div class="scratch-under">
+        <div class="scratch-under" id="scratchUnder">
           <img src="santa.jpg" alt="Tomten över Västervik">
           ${overlayHtml}
         </div>
         <canvas id="scratchCanvas"></canvas>
       </div>
-      <p class="hint">${user.hint}</p>
+      <p class="hint" id="scratchHint">${user.hint}</p>
     `;
-    setupScratchCanvas(user.scratchLabel);
+    setupScratchCanvas(user);
   }
 }
 
-function setupScratchCanvas(label) {
+function setupScratchCanvas(user) {
   const box = document.getElementById("scratchBox");
+  const under = document.getElementById("scratchUnder");
   const canvas = document.getElementById("scratchCanvas");
-  const ctx = canvas.getContext("2d");
+  const hint = document.getElementById("scratchHint");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
   function resize() {
     const rect = box.getBoundingClientRect();
@@ -181,14 +190,40 @@ function setupScratchCanvas(label) {
     ctx.fillStyle = "#5c3a00";
     ctx.font = "bold 18px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(label || "SKRAPA HÄR", canvas.width / 2, canvas.height / 2);
+    ctx.fillText(user.scratchLabel || "SKRAPA HÄR", canvas.width / 2, canvas.height / 2);
   }
 
   resize();
 
   let isDrawing = false;
+  let unlocked = false;
+  let strokeCount = 0;
+
+  function checkRevealProgress() {
+    if (unlocked) return;
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let transparentPixels = 0;
+    const totalSampled = Math.floor(imgData.length / 64);
+    for (let i = 3; i < imgData.length; i += 64) {
+      if (imgData[i] < 128) transparentPixels++;
+    }
+    if (transparentPixels / totalSampled > 0.88) {
+      unlocked = true;
+      canvas.style.transition = "opacity 0.4s ease";
+      canvas.style.opacity = "0";
+      setTimeout(() => {
+        canvas.style.display = "none";
+        if (hint && user.tapHint) hint.textContent = user.tapHint;
+        under.style.cursor = "zoom-in";
+        under.addEventListener("click", () => {
+          under.classList.toggle("fullscreen");
+        });
+      }, 400);
+    }
+  }
 
   function scratch(clientX, clientY) {
+    if (unlocked) return;
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
@@ -196,6 +231,11 @@ function setupScratchCanvas(label) {
     ctx.beginPath();
     ctx.arc(x, y, 28, 0, Math.PI * 2);
     ctx.fill();
+
+    strokeCount++;
+    if (strokeCount % 12 === 0) {
+      checkRevealProgress();
+    }
   }
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -209,7 +249,10 @@ function setupScratchCanvas(label) {
   });
 
   window.addEventListener("pointerup", () => {
-    isDrawing = false;
+    if (isDrawing) {
+      isDrawing = false;
+      checkRevealProgress();
+    }
   });
 }
 
