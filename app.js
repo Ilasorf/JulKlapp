@@ -123,6 +123,18 @@ const USERS = {
     hint: "👆 با انگشت روی کارت بکشید / Dra med fingret över kortet",
     prizeTitle: "سال نو و کرسمس مبارک / GOD JUL!",
     prizeText: "شما همان چیزی را برنده شدید که بقیه بردند: هیچ چیز! اما به هر حال کرسمس مبارک!<br>Du har vunnit samma sak som alla andra: INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+  },
+
+  // === ANTEPRIMA PER ANNA (ITALIANO) ===
+  anna: {
+    type: "scratch",
+    name: "Anna",
+    scratchLabel: "GRATTA QUI",
+    title: "Buon Natale, Anna! 🎄",
+    subtitle: "Gratta la patina dorata per scoprire il tuo regalo!",
+    hint: "👆 Passa il dito sopra la carta",
+    prizeTitle: "Hai vinto esattamente quello che hanno vinto tutti gli altri:",
+    prizeText: "NIENTE! Ma BUON NATALE lo stesso! 🎅<br><strong>/ Simone</strong>"
   }
 };
 
