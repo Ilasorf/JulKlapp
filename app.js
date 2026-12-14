@@ -199,6 +199,19 @@ function setupScratchCanvas(user) {
   let unlocked = false;
   let strokeCount = 0;
 
+  function openFullscreenViewer() {
+    const modal = document.createElement("div");
+    modal.className = "jul-lightbox";
+    modal.innerHTML = `
+      <div class="jul-lightbox-inner">
+        <img src="santa.jpg" alt="Tomten över Västervik">
+        ${user.overlayText ? `<div class="prize-overlay">${user.overlayText}</div>` : ""}
+      </div>
+    `;
+    modal.addEventListener("click", () => modal.remove());
+    document.body.appendChild(modal);
+  }
+
   function checkRevealProgress() {
     if (unlocked) return;
     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -215,9 +228,7 @@ function setupScratchCanvas(user) {
         canvas.style.display = "none";
         if (hint && user.tapHint) hint.textContent = user.tapHint;
         under.style.cursor = "zoom-in";
-        under.addEventListener("click", () => {
-          under.classList.toggle("fullscreen");
-        });
+        under.addEventListener("click", openFullscreenViewer);
       }, 400);
     }
   }
