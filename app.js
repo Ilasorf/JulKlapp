@@ -7,7 +7,7 @@ const USERS = {
     title: "Yeni iliniz mübarək! / God Jul & Gott Nytt År!",
     subtitle: "2027-ci il iş cədvəliniz hazırdır.<br>Ditt arbetsschema för 2027 är klart.",
     btn: "📅 Təqvimi yüklə / Installera schema",
-    info: "<strong>iPhone:</strong> Klikləyin və 'Hamısını əlavə et' seçin (ayrı təqvim yaradılır).<br><strong>Android:</strong> Faylı açın və yeni təqvim seçin. Zəngli saat: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> Klikləyin və 'Hamısını əlavə et' seçin (ayrı təqvim yaradılır).<br><strong>Android:</strong> Faylı açın və yeni təqvim seçin. Zəngli saat: <strong>06:15</strong>.<br><br>🔕 <strong>Bildirişi söndürmək üçün / Stäng av larmet:</strong><br>• <em>iPhone:</em> Təqvim > Təqvimlər > (i) > 'Tədbir xəbərdarlıqları' söndürün.<br>• <em>Android:</em> Google Təqvim > Parametrlər > təqvimi seçin > bildirişləri silin."
   },
   fatou: {
     type: "calendar",
@@ -16,7 +16,7 @@ const USERS = {
     title: "Joyeux Noël & Bonne Année ! / God Jul!",
     subtitle: "Ton planning de travail 2027 est prêt.<br>Ditt arbetsschema för 2027 är klart.",
     btn: "📅 Installer le calendrier / Installera",
-    info: "<strong>iPhone :</strong> Appuie sur le bouton puis 'Tout ajouter' (crée un calendrier séparé).<br><strong>Android :</strong> Ouvre le fichier et choisis un nouveau calendrier. Alarme : <strong>06:15</strong>."
+    info: "<strong>iPhone :</strong> Appuie sur le bouton puis 'Tout ajouter' (crée un calendrier séparé).<br><strong>Android :</strong> Ouvre le fichier et choisis un nouveau calendrier. Alarme : <strong>06:15</strong>.<br><br>🔕 <strong>Désactiver l'alarme / Stäng av larmet :</strong><br>• <em>iPhone :</em> Calendrier > Calendriers > (i) > désactive 'Alertes d'événements'.<br>• <em>Android :</em> Google Agenda > Paramètres > choisis le calendrier > supprime les notifications."
   },
   mazin: {
     type: "calendar",
@@ -25,7 +25,7 @@ const USERS = {
     title: "جەژنت پیرۆز بێت! / God Jul & Gott Nytt År!",
     subtitle: "خشتەی کارەکانت بۆ ساڵی ٢٠٢٧ ئامادەیە.<br>Ditt arbetsschema för 2027 är klart.",
     btn: "📅 دابەزاندنی خشتە / Installera schema",
-    info: "<strong>iPhone:</strong> کرتە بکە و 'Add All' هەڵبژێرە.<br><strong>Android:</strong> فایلەکە بکەرەوە و ڕۆژژمێرێکی نوێ هەڵبژێرە. زەنگ: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> کرتە بکە و 'Add All' هەڵبژێرە.<br><strong>Android:</strong> فایلەکە بکەرەوە و ڕۆژژمێرێکی نوێ هەڵبژێرە. زەنگ: <strong>06:15</strong>.<br><br>🔕 <strong>بۆ کوژاندنەوەی زەنگەکە / Stäng av larmet:</strong><br>• <em>iPhone:</em> Calendar > Calendars > (i) > 'Event Alerts' بکوژێنەرەوە.<br>• <em>Android:</em> Google Calendar > Settings > ڕۆژژمێرەکە هەڵبژێرە > ئاگادارکردنەوەکان لاببە."
   },
   amar: {
     type: "calendar",
@@ -34,16 +34,16 @@ const USERS = {
     title: "عيد ميلاد مجيد وسنة سعيدة! / God Jul!",
     subtitle: "جدول عملك لعام ٢٠٢٧ جاهز.<br>Ditt arbetsschema för 2027 är klart.",
     btn: "📅 تثبيت التقويم / Installera schema",
-    info: "<strong>iPhone:</strong> اضغط على الزر ثم اختر 'إضافة الكل' (ينشئ تقويماً منفصلاً).<br><strong>Android:</strong> افتح الملف واختر تقويماً جديداً. المنبه: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> اضغط على الزر ثم اختر 'إضافة الكل' (ينشئ تقويماً منفصلاً).<br><strong>Android:</strong> افتح الملف واختر تقويماً جديداً. المنبه: <strong>06:15</strong>.<br><br>🔕 <strong>لإيقاف التنبيه الصوتي / Stäng av larmet:</strong><br>• <em>iPhone:</em> التقويم > التقويمات > (i) > أوقف 'تنبيهات الأحداث'.<br>• <em>Android:</em> تقويم Google > الإعدادات > اختر التقويم > احذف الإشعارات."
   },
   yacoub: {
     type: "calendar",
     name: "Yacoub",
     file: "yacoub.ics",
     title: "عيد ميلاد مجيد وسنة سعيدة! / God Jul!",
-    subtitle: "جدول عملك لعام ٢٠٢٧ جاهز.<br>Ditt arbetsschema för 2027 är klart.",
+    subtitle: "والله جدول عملك لعام ٢٠٢٧ جاهز!<br>Wallah, ditt arbetsschema för 2027 är klart!",
     btn: "📅 تثبيت التقويم / Installera schema",
-    info: "<strong>iPhone:</strong> اضغط على الزر ثم اختر 'إضافة الكل' (ينشئ تقويماً منفصلاً).<br><strong>Android:</strong> افتح الملف واختر تقويماً جديداً. المنبه: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> اضغط على الزر ثم اختر 'إضافة الكل' (ينشئ تقويماً منفصلاً).<br><strong>Android:</strong> افتح الملف واختر تقويماً جديداً. المنبه: <strong>06:15</strong>.<br><br>🔕 <strong>لإيقاف التنبيه الصوتي / Stäng av larmet:</strong><br>• <em>iPhone:</em> التقويم > التقويمات > (i) > أوقف 'تنبيهات الأحداث'.<br>• <em>Android:</em> تقويم Google > الإعدادات > اختر التقويم > احذف الإشعارات."
   },
   jens: {
     type: "calendar",
@@ -52,7 +52,7 @@ const USERS = {
     title: "God Jul & Gott Nytt År!",
     subtitle: "Ditt arbetsschema för 2027 är klart.",
     btn: "📅 Installera schema 2027",
-    info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>.<br><br>🔕 <strong>Stäng av larmet:</strong><br>• <em>iPhone:</em> Kalender > Kalendrar > (i) > stäng av 'Aktivitetspåminnelser'.<br>• <em>Android:</em> Google Kalender > Inställningar > välj kalendern > ta bort aviseringar."
   },
   liselotte: {
     type: "calendar",
@@ -61,28 +61,25 @@ const USERS = {
     title: "God Jul & Gott Nytt År!",
     subtitle: "Ditt arbetsschema för 2027 är klart.",
     btn: "📅 Installera schema 2027",
-    info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>."
-  },
-  robbin: {
-    type: "calendar",
-    name: "Robbin",
-    file: "robbin.ics",
-    title: "God Jul & Gott Nytt År!",
-    subtitle: "Ditt arbetsschema för 2027 är klart.",
-    btn: "📅 Installera schema 2027",
-    info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>."
+    info: "<strong>iPhone:</strong> Tryck på knappen och välj 'Lägg till alla' (skapar en egen kalender).<br><strong>Android:</strong> Öppna filen och importera till en ny kalender. Larm: <strong>06:15</strong>.<br><br>🔕 <strong>Stäng av larmet:</strong><br>• <em>iPhone:</em> Kalender > Kalendrar > (i) > stäng av 'Aktivitetspåminnelser'.<br>• <em>Android:</em> Google Kalender > Inställningar > välj kalendern > ta bort aviseringar."
   },
 
-  // === GRUPPO SCRATCH CARD (A CHIAMATA / SENZA TURNI FISSI) ===
+  // === GRUPPO SCRATCH CARD (SOLO SVEDESE + TESTO INTEGRATO NELL'IMMAGINE) ===
   patrik: {
     type: "scratch",
     name: "Patrik",
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Patrik! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "Du har vunnit samma sak som alla andra:",
-    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+    hint: "👆 Dra med fingret över kortet"
+  },
+  stefan: {
+    type: "scratch",
+    name: "Stefan",
+    scratchLabel: "SKRAPA HÄR",
+    title: "God Jul, Stefan! 🎄",
+    subtitle: "Skrapa guldkortet för att se din julklapp!",
+    hint: "👆 Dra med fingret över kortet"
   },
   annica: {
     type: "scratch",
@@ -90,9 +87,7 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Annica! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "Du har vunnit samma sak som alla andra:",
-    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+    hint: "👆 Dra med fingret över kortet"
   },
   pia: {
     type: "scratch",
@@ -100,32 +95,26 @@ const USERS = {
     scratchLabel: "SKRAPA HÄR",
     title: "God Jul, Pia! 🎄",
     subtitle: "Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Dra med fingret över kortet",
-    prizeTitle: "Du har vunnit samma sak som alla andra:",
-    prizeText: "INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+    hint: "👆 Dra med fingret över kortet"
   },
   astghik: {
     type: "scratch",
     name: "Astghik",
-    scratchLabel: "ՔԵՐԻՐ ԱՅՍՏԵՂ / SKRAPA HÄR",
-    title: "Շնորհավոր Ամանոր և Սուրբ Ծնունդ, Astghik! / God Jul! 🎄",
-    subtitle: "Քերիր ոսկե քարտը քո նվերը տեսնելու համար։<br>Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 Մատով քերիր քարտը / Dra med fingret över kortet",
-    prizeTitle: "ՇՆՈՐՀԱՎՈՐ ՍՈՒՐԲ ԾՆՈՒՆԴ / GOD JUL!",
-    prizeText: "Դու շահել ես նույն բանը, ինչ մյուսները՝ ՈՉԻՆՉ։ Բայց միևնույն է՝ ՇՆՈՐՀԱՎՈՐ ՍՈՒՐԲ ԾՆՈՒՆԴ։<br>Du har vunnit samma sak som alla andra: INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+    scratchLabel: "SKRAPA HÄR",
+    title: "God Jul, Astghik! 🎄",
+    subtitle: "Skrapa guldkortet för att se din julklapp!",
+    hint: "👆 Dra med fingret över kortet"
   },
   habiba: {
     type: "scratch",
     name: "Habiba",
-    scratchLabel: "اینجا را بتراشید / SKRAPA HÄR",
-    title: "سال نو و کرسمس مبارک، Habiba! / God Jul! 🎄",
-    subtitle: "کارت طلایی را بتراشید تا تحفه خود را ببینید!<br>Skrapa guldkortet för att se din julklapp!",
-    hint: "👆 با انگشت روی کارت بکشید / Dra med fingret över kortet",
-    prizeTitle: "سال نو و کرسمس مبارک / GOD JUL!",
-    prizeText: "شما همان چیزی را برنده شدید که بقیه بردند: هیچ چیز! اما به هر حال کرسمس مبارک!<br>Du har vunnit samma sak som alla andra: INGENTING! Men GOD JUL ändå! 🎅<br><strong>/ Simone</strong>"
+    scratchLabel: "SKRAPA HÄR",
+    title: "God Jul, Habiba! 🎄",
+    subtitle: "Skrapa guldkortet för att se din julklapp!",
+    hint: "👆 Dra med fingret över kortet"
   },
 
-  // === ANTEPRIMA PER ANNA (ITALIANO) ===
+  // === ANTEPRIMA PRIVATA PER ANNA (NON COMPARE A NESSUNO SENZA LINK DIRETTO) ===
   anna: {
     type: "scratch",
     name: "Anna",
@@ -133,8 +122,7 @@ const USERS = {
     title: "Buon Natale, Anna! 🎄",
     subtitle: "Gratta la patina dorata per scoprire il tuo regalo!",
     hint: "👆 Passa il dito sopra la carta",
-    prizeTitle: "Hai vinto esattamente quello che hanno vinto tutti gli altri:",
-    prizeText: "NIENTE! Ma BUON NATALE lo stesso! 🎅<br><strong>/ Simone</strong>"
+    overlayText: "Hai vinto esattamente quello che hanno vinto tutti gli altri:<br><strong>NIENTE!</strong><br>Ma BUON NATALE lo stesso!<br>/ Simone"
   }
 };
 
@@ -153,6 +141,9 @@ function initApp() {
       <div class="instructions">${user.info}</div>
     `;
   } else {
+    const overlayHtml = user.overlayText
+      ? `<div class="prize-overlay">${user.overlayText}</div>`
+      : "";
     app.innerHTML = `
       <div class="badge">Julklapp 2026 • ${user.name}</div>
       <h1>${user.title}</h1>
@@ -160,10 +151,7 @@ function initApp() {
       <div class="scratch-wrapper" id="scratchBox">
         <div class="scratch-under">
           <img src="santa.jpg" alt="Tomten över Västervik">
-          <div class="prize-banner">
-            <div class="prize-title">${user.prizeTitle}</div>
-            <div class="prize-text">${user.prizeText}</div>
-          </div>
+          ${overlayHtml}
         </div>
         <canvas id="scratchCanvas"></canvas>
       </div>
